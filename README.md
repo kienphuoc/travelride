@@ -2,11 +2,15 @@
 
 A full-stack car rental application for customers and staff. Customers can check availability, review a contract and pay a booking deposit. Staff can handle pickup, returns, repairs and parts inventory.
 
+**[Download the complete project (.zip)](https://github.com/kienphuoc/travelride/raw/refs/heads/main/project-source.zip)** · [Browse the database schema](schema.sql)
+
+The files displayed here are selected code samples for review. To run the project, extract the linked ZIP into an empty folder. It contains the complete directory structure, database scripts and setup instructions.
+
 **Graduation project · Saigon Technology University · October 2026 – Present**
 
 **Stack** · React, Vite, Node.js, Express, MySQL, VNPay Sandbox, Gemini API
 
-![Search cars by rental period and filters in TravelRide](docs/vehicle-search.png)
+![Search cars by rental period and filters in TravelRide](vehicle-search.png)
 
 ## How a rental works
 
@@ -19,7 +23,7 @@ A full-stack car rental application for customers and staff. Customers can check
 
 Two customers can see the same car in search results before either confirms a reservation. The booking service locks the vehicle row with `SELECT ... FOR UPDATE` inside a MySQL transaction and checks for overlapping rentals before inserting an order. An overlapping request receives `HTTP 409 Conflict`.
 
-![Booking sequence showing the transaction and overlap check, in Vietnamese](docs/booking-sequence.png)
+![Booking sequence showing the transaction and overlap check, in Vietnamese](booking-sequence.png)
 
 ## Staff tools and vehicle search
 
@@ -27,7 +31,7 @@ Two customers can see the same car in search results before either confirms a re
 - Maintenance staff can create separate work orders for scheduled service and damage. The car stays unavailable while a work order is open.
 - The Gemini assistant calls backend functions for current vehicle availability and cost estimates. A newly reserved car drops out of subsequent suggestions.
 
-![Spare parts inventory and stock levels](docs/parts-inventory.png)
+![Spare parts inventory and stock levels](parts-inventory.png)
 
 ## Selected test results
 
@@ -45,17 +49,19 @@ The project uses VNPay Sandbox for payment demonstrations. The interface and dia
 
 ## Source guide
 
-- [Booking controller](backend/src/controllers/bookingController.js) — availability checks and order creation
-- [Vehicle advisor](backend/src/services/aiAdvisorService.js) — model calls and inventory lookup
-- [Operations controller](backend/src/controllers/operationsController.js) — handovers, returns, repairs and inventory
-- [React booking page](frontend/src/pages/BookingJourneyPage.jsx) — customer flow
-- [Integration tests](backend/tests) — test source, separate from the scenarios in the project report
+- [Booking controller](bookingController.js) — availability checks and order creation
+- [Vehicle advisor](aiAdvisorService.js) — model calls and inventory lookup
+- [Operations controller](operationsController.js) — handovers, returns, repairs and inventory
+- [React booking page](BookingJourneyPage.jsx) — customer flow
+- [Booking integration tests](bookingController.integration.test.js) — test source, separate from the scenarios in the project report
 
 ## Local setup
 
-Use Node.js 22.12+ and MySQL 8. Install dependencies with `npm ci` in the repository root (Nodemailer), then separately in `backend` and `frontend`.
+Run these steps inside the extracted project directory.
 
-1. Create an empty `db_thuexe` database. Import [database/schema.sql](database/schema.sql) for the original 37 tables. Only the structure is included.
+Use Node.js 22.12+ and MySQL 8. Install dependencies with `npm ci` in the extracted project root (Nodemailer), then separately in `backend` and `frontend`.
+
+1. Create an empty `db_thuexe` database. Import [database/schema.sql](schema.sql) for the original 37 tables. Only the structure is included.
 2. Copy `backend/.env.example` to `backend/.env`. Configure your own local database connection and set a private `JWT_SECRET`. Configure mail, Gemini and VNPay Sandbox only for the features you intend to demonstrate.
 3. From `backend`, run the migrations below on your local database, then start Express.
 
